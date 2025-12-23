@@ -27,13 +27,19 @@ HintDistributionSetting::HintDistributionSetting(std::string _name, HintType _ty
     dungeonLimit = _dungeonLimit;
 }
 
+// RANDOTODO rearrange once all HintText's have names
 HintText::HintText(CustomMessage clearText_, std::vector<CustomMessage> ambiguousText_,
-                   std::vector<CustomMessage> obscureText_)
-    : clearText(std::move(clearText_)), ambiguousText(std::move(ambiguousText_)), obscureText(std::move(obscureText_)) {
+                   std::vector<CustomMessage> obscureText_, CustomMessage name_)
+    : clearText(std::move(clearText_)), ambiguousText(std::move(ambiguousText_)), obscureText(std::move(obscureText_)),
+      name(std::move(name_)) {
 }
 
 const CustomMessage& HintText::GetClear() const {
     return clearText;
+}
+
+const CustomMessage& HintText::GetName() const {
+    return name.GetEnglish() == "" ? clearText : name;
 }
 
 const CustomMessage& HintText::GetObscure() const {
@@ -457,7 +463,7 @@ static RandomizerCheck CreateRandomHint(std::vector<RandomizerCheck>& possibleHi
         SPDLOG_DEBUG("\n");
 
         SPDLOG_DEBUG("\tItem: ");
-        SPDLOG_DEBUG(ctx->GetItemLocation(hintedLocation)->GetPlacedItemName().GetEnglish());
+        SPDLOG_DEBUG(ctx->GetItemLocation(hintedLocation)->GetPlacedItemName().GetForCurrentLanguage(MF_RAW));
         SPDLOG_DEBUG("\n");
 
         placed = CreateHint(hintedLocation, copies, type, distributionName);

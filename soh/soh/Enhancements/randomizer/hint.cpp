@@ -266,7 +266,7 @@ const HintText Hint::GetHintText(size_t id) const {
             if (locations.size() > 0) {
                 return *StaticData::GetLocation(locations[0])->GetHint();
             } else {
-                return CustomMessage("ERROR: ITEM HINT WITH NO LOCATIONS OR HINT KEY");
+                return HintText(CustomMessage("ERROR: ITEM HINT WITH NO LOCATIONS OR HINT KEY"));
             }
         case HINT_TYPE_ITEM_AREA:
             if (locations.size() > 0) {
@@ -276,10 +276,11 @@ const HintText Hint::GetHintText(size_t id) const {
                     return StaticData::hintTextTable[RHT_CAN_BE_FOUND_AT];
                 }
             } else {
-                return CustomMessage("ERROR: ITEM AREA HINT WITH NO LOCATION"); // RANDOTODO get isDungeon from area?
+                return HintText(
+                    CustomMessage("ERROR: ITEM AREA HINT WITH NO LOCATION")); // RANDOTODO get isDungeon from area?
             }
         default:
-            return CustomMessage("ERROR: NO HINTKEY PROVIDED AND HINT TYPE HAS NO DEFAULT");
+            return HintText(CustomMessage("ERROR: NO HINTKEY PROVIDED AND HINT TYPE HAS NO DEFAULT"));
     }
 }
 
@@ -416,15 +417,13 @@ oJson Hint::toJSON() {
             if (!(StaticData::staticHintInfoMap.contains(ownKey) &&
                   StaticData::staticHintInfoMap[ownKey].targetItems.size() > 0)) {
                 if (items.size() == 1) {
-                    log["item"] = StaticData::GetItemTable()[items[0]]
-                                      .GetName()
-                                      .GetEnglish(); // RANDOTODO change to CustomMessage;
+                    log["item"] = StaticData::GetItemTable()[items[0]].GetName().GetForCurrentLanguage(
+                        MF_RAW); // RANDOTODO change to CustomMessage;
                 } else if (items.size() > 1) {
                     std::vector<std::string> itemStrings = {};
                     for (size_t c = 0; c < items.size(); c++) {
-                        itemStrings.push_back(StaticData::GetItemTable()[items[c]]
-                                                  .GetName()
-                                                  .GetEnglish()); // RANDOTODO change to CustomMessage
+                        itemStrings.push_back(StaticData::GetItemTable()[items[c]].GetName().GetForCurrentLanguage(
+                            MF_RAW)); // RANDOTODO change to CustomMessage
                     }
                     log["items"] = itemStrings;
                 }

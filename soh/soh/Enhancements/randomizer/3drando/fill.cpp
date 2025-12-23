@@ -71,7 +71,7 @@ static void RemoveStartingItemsFromPool() {
             } else if (startingItem == ItemPool[i] || (Rando::StaticData::RetrieveItem(startingItem).IsBottleItem() &&
                                                        Rando::StaticData::RetrieveItem(ItemPool[i]).IsBottleItem())) {
                 if (AdditionalHeartContainers > 0 &&
-                    (startingItem == RG_PIECE_OF_HEART || startingItem == RG_TREASURE_GAME_HEART)) {
+                    (startingItem == RG_PIECE_OF_HEART || startingItem == RG_TCG_PIECE_OF_HEART)) {
                     ItemPool[i] = RG_HEART_CONTAINER;
                     AdditionalHeartContainers--;
                 } else {
@@ -316,7 +316,7 @@ std::vector<RandomizerCheck> GetAllEmptyLocations() {
 }
 
 bool IsBombchus(RandomizerGet item, bool includeShops = false) {
-    return (item >= RG_BOMBCHU_5 && item <= RG_BOMBCHU_20) || item == RG_PROGRESSIVE_BOMBCHU_BAG ||
+    return (item >= RG_BOMBCHU_5 && item <= RG_BOMBCHU_20) || item == RG_PROG_BOMBCHU_BAG ||
            (includeShops && (item == RG_BUY_BOMBCHUS_10 || item == RG_BUY_BOMBCHUS_20));
 }
 
@@ -847,7 +847,7 @@ static void AssumedFill(const std::vector<RandomizerGet>& items, const std::vect
         // NOLINTNEXTLINE(clang-diagnostic-unused-variable)
         for (const RandomizerGet item : items) {
             SPDLOG_DEBUG("\t");
-            SPDLOG_DEBUG(Rando::StaticData::RetrieveItem(item).GetName().GetEnglish());
+            SPDLOG_DEBUG(Rando::StaticData::RetrieveItem(item).GetName().GetForCurrentLanguage(MF_RAW));
             SPDLOG_DEBUG("\n");
         }
         SPDLOG_DEBUG("\nAllowed Locations:\n");
@@ -887,7 +887,6 @@ static void AssumedFill(const std::vector<RandomizerGet>& items, const std::vect
         Shuffle(itemsToPlace);
         while (!itemsToPlace.empty()) {
             RandomizerGet item = std::move(itemsToPlace.back());
-            Rando::StaticData::RetrieveItem(item).SetAsPlaythrough();
             itemsToPlace.pop_back();
 
             // assume we have all unplaced items
@@ -906,7 +905,7 @@ static void AssumedFill(const std::vector<RandomizerGet>& items, const std::vect
             if (accessibleLocations.empty()) {
 
                 SPDLOG_DEBUG("\nCANNOT PLACE ");
-                SPDLOG_DEBUG(Rando::StaticData::RetrieveItem(item).GetName().GetEnglish());
+                SPDLOG_DEBUG(Rando::StaticData::RetrieveItem(item).GetName().GetForCurrentLanguage(MF_RAW));
                 SPDLOG_DEBUG(". TRYING AGAIN...\n");
 
                 // reset any locations that got an item
@@ -1133,14 +1132,12 @@ static void RandomizeDungeonItems() {
     }
 
     if (ctx->GetOption(RSK_GERUDO_KEYS).Is(RO_GERUDO_KEYS_ANY_DUNGEON)) {
-        auto gerudoKeys = FilterAndEraseFromPool(ItemPool, [](const auto i) {
-            return i == RG_GERUDO_FORTRESS_SMALL_KEY || i == RG_GERUDO_FORTRESS_KEY_RING;
-        });
+        auto gerudoKeys = FilterAndEraseFromPool(
+            ItemPool, [](const auto i) { return i == RG_HIDEOUT_SMALL_KEY || i == RG_HIDEOUT_KEY_RING; });
         AddElementsToPool(anyDungeonItems, gerudoKeys);
     } else if (ctx->GetOption(RSK_GERUDO_KEYS).Is(RO_GERUDO_KEYS_OVERWORLD)) {
-        auto gerudoKeys = FilterAndEraseFromPool(ItemPool, [](const auto i) {
-            return i == RG_GERUDO_FORTRESS_SMALL_KEY || i == RG_GERUDO_FORTRESS_KEY_RING;
-        });
+        auto gerudoKeys = FilterAndEraseFromPool(
+            ItemPool, [](const auto i) { return i == RG_HIDEOUT_SMALL_KEY || i == RG_HIDEOUT_KEY_RING; });
         AddElementsToPool(overworldItems, gerudoKeys);
     }
 

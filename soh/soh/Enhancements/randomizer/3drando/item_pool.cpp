@@ -59,13 +59,13 @@ const std::array<RandomizerGet, 59> alwaysItems = {
     RG_PROGRESSIVE_BOMB_BAG,
     RG_PROGRESSIVE_WALLET, // 2 progressive wallets
     RG_PROGRESSIVE_WALLET,
-    RG_PROGRESSIVE_MAGIC_METER, // 2 progressive magic meters
-    RG_PROGRESSIVE_MAGIC_METER,
+    RG_PROGRESSIVE_MAGIC, // 2 progressive magic meters
+    RG_PROGRESSIVE_MAGIC,
     RG_DOUBLE_DEFENSE,
-    RG_PROGRESSIVE_STICK_UPGRADE, // 2 stick upgrades
-    RG_PROGRESSIVE_STICK_UPGRADE,
-    RG_PROGRESSIVE_NUT_UPGRADE, // 2 nut upgrades
-    RG_PROGRESSIVE_NUT_UPGRADE,
+    RG_PROGRESSIVE_STICK_BAG, // 2 stick upgrades
+    RG_PROGRESSIVE_STICK_BAG,
+    RG_PROGRESSIVE_NUT_BAG, // 2 nut upgrades
+    RG_PROGRESSIVE_NUT_BAG,
     RG_RECOVERY_HEART, // 6 recovery hearts
     RG_RECOVERY_HEART,
     RG_RECOVERY_HEART,
@@ -80,7 +80,7 @@ const std::array<RandomizerGet, 59> alwaysItems = {
     RG_ARROWS_10, // 5
     RG_ARROWS_10,
     RG_ARROWS_10,
-    RG_TREASURE_GAME_HEART,
+    RG_TCG_PIECE_OF_HEART,
 };
 const std::array<RandomizerGet, 44> easyItems = {
     RG_BIGGORON_SWORD,
@@ -101,9 +101,9 @@ const std::array<RandomizerGet, 44> easyItems = {
     RG_PROGRESSIVE_STRENGTH,
     RG_PROGRESSIVE_SCALE,
     RG_PROGRESSIVE_WALLET,
-    RG_PROGRESSIVE_MAGIC_METER,
-    RG_PROGRESSIVE_STICK_UPGRADE,
-    RG_PROGRESSIVE_NUT_UPGRADE,
+    RG_PROGRESSIVE_MAGIC,
+    RG_PROGRESSIVE_STICK_BAG,
+    RG_PROGRESSIVE_NUT_BAG,
     RG_PROGRESSIVE_BOW,
     RG_PROGRESSIVE_SLINGSHOT,
     RG_PROGRESSIVE_BOMB_BAG,
@@ -238,7 +238,7 @@ const std::array<RandomizerGet, 4> GTG_Vanilla = {
     RG_HUGE_RUPEE,
 };
 const std::array<RandomizerGet, 5> GTG_MQ = {
-    RG_TREASURE_GAME_GREEN_RUPEE, RG_TREASURE_GAME_GREEN_RUPEE, RG_ARROWS_10, RG_GREEN_RUPEE, RG_PURPLE_RUPEE,
+    RG_LOSER_GREEN_RUPEE, RG_LOSER_GREEN_RUPEE, RG_ARROWS_10, RG_GREEN_RUPEE, RG_PURPLE_RUPEE,
 };
 const std::array<RandomizerGet, 4> GC_Vanilla = {
     RG_BLUE_RUPEE,
@@ -408,14 +408,14 @@ static void PlaceItemsForType(RandomizerCheckType rctype, bool overworldActive, 
 }
 
 static void SetScarceItemPool() {
-    ReplaceMaxItem(RG_PROGRESSIVE_BOMBCHU_BAG, ctx->GetOption(RSK_BOMBCHU_BAG).Is(RO_BOMBCHU_BAG_SINGLE) ? 3 : 2);
+    ReplaceMaxItem(RG_PROG_BOMBCHU_BAG, ctx->GetOption(RSK_BOMBCHU_BAG).Is(RO_BOMBCHU_BAG_SINGLE) ? 3 : 2);
     ReplaceMaxItem(RG_BOMBCHU_5, 1);
     ReplaceMaxItem(RG_BOMBCHU_10, 2);
     ReplaceMaxItem(RG_BOMBCHU_20, 0);
-    ReplaceMaxItem(RG_PROGRESSIVE_MAGIC_METER, 1);
+    ReplaceMaxItem(RG_PROGRESSIVE_MAGIC, 1);
     ReplaceMaxItem(RG_DOUBLE_DEFENSE, 0);
-    ReplaceMaxItem(RG_PROGRESSIVE_STICK_UPGRADE, ctx->GetOption(RSK_SHUFFLE_DEKU_STICK_BAG) ? 2 : 1);
-    ReplaceMaxItem(RG_PROGRESSIVE_NUT_UPGRADE, ctx->GetOption(RSK_SHUFFLE_DEKU_NUT_BAG) ? 2 : 1);
+    ReplaceMaxItem(RG_PROGRESSIVE_STICK_BAG, ctx->GetOption(RSK_SHUFFLE_DEKU_STICK_BAG) ? 2 : 1);
+    ReplaceMaxItem(RG_PROGRESSIVE_NUT_BAG, ctx->GetOption(RSK_SHUFFLE_DEKU_NUT_BAG) ? 2 : 1);
     ReplaceMaxItem(RG_PROGRESSIVE_BOW, 2);
     ReplaceMaxItem(RG_PROGRESSIVE_SLINGSHOT, 2);
     ReplaceMaxItem(RG_PROGRESSIVE_BOMB_BAG, 2);
@@ -424,15 +424,15 @@ static void SetScarceItemPool() {
 
 static void SetMinimalItemPool() {
     auto ctx = Rando::Context::GetInstance();
-    ReplaceMaxItem(RG_PROGRESSIVE_BOMBCHU_BAG, 1);
+    ReplaceMaxItem(RG_PROG_BOMBCHU_BAG, 1);
     ReplaceMaxItem(RG_BOMBCHU_5, 1);
     ReplaceMaxItem(RG_BOMBCHU_10, 0);
     ReplaceMaxItem(RG_BOMBCHU_20, 0);
     ReplaceMaxItem(RG_NAYRUS_LOVE, 0);
-    ReplaceMaxItem(RG_PROGRESSIVE_MAGIC_METER, 1);
+    ReplaceMaxItem(RG_PROGRESSIVE_MAGIC, 1);
     ReplaceMaxItem(RG_DOUBLE_DEFENSE, 0);
-    ReplaceMaxItem(RG_PROGRESSIVE_STICK_UPGRADE, ctx->GetOption(RSK_SHUFFLE_DEKU_STICK_BAG) ? 1 : 0);
-    ReplaceMaxItem(RG_PROGRESSIVE_NUT_UPGRADE, ctx->GetOption(RSK_SHUFFLE_DEKU_NUT_BAG) ? 1 : 0);
+    ReplaceMaxItem(RG_PROGRESSIVE_STICK_BAG, ctx->GetOption(RSK_SHUFFLE_DEKU_STICK_BAG) ? 1 : 0);
+    ReplaceMaxItem(RG_PROGRESSIVE_NUT_BAG, ctx->GetOption(RSK_SHUFFLE_DEKU_NUT_BAG) ? 1 : 0);
     ReplaceMaxItem(RG_PROGRESSIVE_BOW, 1);
     ReplaceMaxItem(RG_PROGRESSIVE_SLINGSHOT, 1);
     ReplaceMaxItem(RG_PROGRESSIVE_BOMB_BAG, 1);
@@ -449,29 +449,18 @@ void GenerateItemPool() {
 
     // Initialize ice trap models to always major items
     ctx->possibleIceTrapModels = {
-        RG_MIRROR_SHIELD,
-        RG_BOOMERANG,
-        RG_LENS_OF_TRUTH,
-        RG_MEGATON_HAMMER,
-        RG_IRON_BOOTS,
-        RG_HOVER_BOOTS,
-        RG_STONE_OF_AGONY,
-        RG_DINS_FIRE,
-        RG_FARORES_WIND,
-        RG_NAYRUS_LOVE,
-        RG_FIRE_ARROWS,
-        RG_ICE_ARROWS,
-        RG_LIGHT_ARROWS,
-        RG_DOUBLE_DEFENSE,
-        RG_CLAIM_CHECK,
-        RG_PROGRESSIVE_HOOKSHOT,
-        RG_PROGRESSIVE_STRENGTH,
-        RG_PROGRESSIVE_BOMB_BAG,
-        RG_PROGRESSIVE_BOW,
-        RG_PROGRESSIVE_SLINGSHOT,
-        RG_PROGRESSIVE_WALLET,
-        RG_PROGRESSIVE_SCALE,
-        RG_PROGRESSIVE_MAGIC_METER,
+        RG_MIRROR_SHIELD,        RG_BOOMERANG,
+        RG_LENS_OF_TRUTH,        RG_MEGATON_HAMMER,
+        RG_IRON_BOOTS,           RG_HOVER_BOOTS,
+        RG_STONE_OF_AGONY,       RG_DINS_FIRE,
+        RG_FARORES_WIND,         RG_NAYRUS_LOVE,
+        RG_FIRE_ARROWS,          RG_ICE_ARROWS,
+        RG_LIGHT_ARROWS,         RG_DOUBLE_DEFENSE,
+        RG_CLAIM_CHECK,          RG_PROGRESSIVE_HOOKSHOT,
+        RG_PROGRESSIVE_STRENGTH, RG_PROGRESSIVE_BOMB_BAG,
+        RG_PROGRESSIVE_BOW,      RG_PROGRESSIVE_SLINGSHOT,
+        RG_PROGRESSIVE_WALLET,   RG_PROGRESSIVE_SCALE,
+        RG_PROGRESSIVE_MAGIC,
     };
     // Check song shuffle and dungeon reward shuffle just for ice traps
     if (ctx->GetOption(RSK_SHUFFLE_SONGS).Is(RO_SONG_SHUFFLE_ANYWHERE)) {
@@ -648,13 +637,13 @@ void GenerateItemPool() {
     if (ctx->GetOption(RSK_INFINITE_UPGRADES).Is(RO_INF_UPGRADES_PROGRESSIVE)) {
         AddItemToMainPool(RG_PROGRESSIVE_BOMB_BAG);
         AddItemToMainPool(RG_PROGRESSIVE_BOW);
-        AddItemToMainPool(RG_PROGRESSIVE_NUT_UPGRADE);
+        AddItemToMainPool(RG_PROGRESSIVE_NUT_BAG);
         AddItemToMainPool(RG_PROGRESSIVE_SLINGSHOT);
-        AddItemToMainPool(RG_PROGRESSIVE_STICK_UPGRADE);
-        AddItemToMainPool(RG_PROGRESSIVE_MAGIC_METER);
+        AddItemToMainPool(RG_PROGRESSIVE_STICK_BAG);
+        AddItemToMainPool(RG_PROGRESSIVE_MAGIC);
         AddItemToMainPool(RG_PROGRESSIVE_WALLET);
         if (ctx->GetOption(RSK_BOMBCHU_BAG).Is(RO_BOMBCHU_BAG_PROGRESSIVE)) {
-            AddItemToMainPool(RG_PROGRESSIVE_BOMBCHU_BAG);
+            AddItemToMainPool(RG_PROG_BOMBCHU_BAG);
         }
     }
 
@@ -675,7 +664,7 @@ void GenerateItemPool() {
             AddItemToMainPool(RG_GIANTS_KNIFE);
         }
         if (ctx->GetOption(RSK_BOMBCHU_BAG).Is(RO_BOMBCHU_BAG_SINGLE)) {
-            AddItemToMainPool(RG_PROGRESSIVE_BOMBCHU_BAG);
+            AddItemToMainPool(RG_PROG_BOMBCHU_BAG);
         } else if (ctx->GetOption(RSK_BOMBCHU_BAG).Is(RO_BOMBCHU_BAG_NONE)) {
             AddItemToMainPool(RG_BOMBCHU_10);
         }
@@ -709,9 +698,9 @@ void GenerateItemPool() {
     AddItemToMainPool(RG_CLAIM_CHECK);
 
     if (ctx->GetOption(RSK_SHUFFLE_CHEST_MINIGAME).Is(RO_CHEST_GAME_SINGLE_KEYS)) {
-        AddItemToMainPool(RG_TREASURE_GAME_SMALL_KEY, 6); // 6 individual keys
+        AddItemToMainPool(RG_TCG_SMALL_KEY, 6); // 6 individual keys
     } else if (ctx->GetOption(RSK_SHUFFLE_CHEST_MINIGAME).Is(RO_CHEST_GAME_PACK)) {
-        AddItemToMainPool(RG_TREASURE_GAME_SMALL_KEY); // 1 key which will behave as a pack of 6
+        AddItemToMainPool(RG_TCG_SMALL_KEY); // 1 key which will behave as a pack of 6
     }
 
     if (ctx->GetOption(RSK_SHUFFLE_TOKENS).Is(RO_TOKENSANITY_OFF)) {
@@ -781,19 +770,19 @@ void GenerateItemPool() {
     }
 
     if (ctx->GetOption(RSK_SHUFFLE_DEKU_STICK_BAG)) {
-        AddItemToMainPool(RG_PROGRESSIVE_STICK_UPGRADE);
+        AddItemToMainPool(RG_PROGRESSIVE_STICK_BAG);
     }
 
     if (ctx->GetOption(RSK_SHUFFLE_DEKU_NUT_BAG)) {
-        AddItemToMainPool(RG_PROGRESSIVE_NUT_UPGRADE);
+        AddItemToMainPool(RG_PROGRESSIVE_NUT_BAG);
     }
 
     if (ctx->GetOption(RSK_BOMBCHU_BAG).Is(RO_BOMBCHU_BAG_SINGLE)) {
-        AddItemToMainPool(RG_PROGRESSIVE_BOMBCHU_BAG, 5);
+        AddItemToMainPool(RG_PROG_BOMBCHU_BAG, 5);
     } else if (ctx->GetOption(RSK_BOMBCHU_BAG).Is(RO_BOMBCHU_BAG_PROGRESSIVE)) {
-        AddItemToMainPool(RG_PROGRESSIVE_BOMBCHU_BAG, 3);
+        AddItemToMainPool(RG_PROG_BOMBCHU_BAG, 3);
         if (ctx->GetOption(RSK_ITEM_POOL).Is(RO_ITEM_POOL_PLENTIFUL)) {
-            AddItemToPool(PendingJunkPool, RG_PROGRESSIVE_BOMBCHU_BAG);
+            AddItemToPool(PendingJunkPool, RG_PROG_BOMBCHU_BAG);
         }
     } else {
         AddItemToMainPool(RG_BOMBCHU_5);
@@ -818,41 +807,41 @@ void GenerateItemPool() {
         ctx->PlaceItemInLocation(RC_TH_STEEP_SLOPE_CARPENTER, RG_RECOVERY_HEART, false, true);
     } else if (ctx->GetOption(RSK_GERUDO_KEYS).IsNot(RO_GERUDO_KEYS_VANILLA)) {
         if (ctx->GetOption(RSK_GERUDO_FORTRESS).Is(RO_GF_CARPENTERS_FAST)) {
-            AddItemToMainPool(RG_GERUDO_FORTRESS_SMALL_KEY);
+            AddItemToMainPool(RG_HIDEOUT_SMALL_KEY);
             ctx->PlaceItemInLocation(RC_TH_DEAD_END_CARPENTER, RG_RECOVERY_HEART, false, true);
             ctx->PlaceItemInLocation(RC_TH_DOUBLE_CELL_CARPENTER, RG_RECOVERY_HEART, false, true);
             ctx->PlaceItemInLocation(RC_TH_STEEP_SLOPE_CARPENTER, RG_RECOVERY_HEART, false, true);
         } else {
             // Only add key ring if 4 Fortress keys necessary
             if (ctx->GetOption(RSK_KEYRINGS_GERUDO_FORTRESS) && ctx->GetOption(RSK_KEYRINGS)) {
-                AddItemToMainPool(RG_GERUDO_FORTRESS_KEY_RING);
+                AddItemToMainPool(RG_HIDEOUT_KEY_RING);
                 // Add junk to make up for missing keys
                 for (uint8_t i = 0; i < 3; i++) {
                     AddItemToMainPool(GetJunkItem());
                 }
             } else {
-                AddItemToMainPool(RG_GERUDO_FORTRESS_SMALL_KEY, 4);
+                AddItemToMainPool(RG_HIDEOUT_SMALL_KEY, 4);
             }
         }
         if (ctx->GetOption(RSK_ITEM_POOL).Is(RO_ITEM_POOL_PLENTIFUL)) {
             if (ctx->GetOption(RSK_KEYRINGS_GERUDO_FORTRESS) &&
                 ctx->GetOption(RSK_GERUDO_FORTRESS).Is(RO_GF_CARPENTERS_NORMAL) && ctx->GetOption(RSK_KEYRINGS)) {
-                AddItemToPool(PendingJunkPool, RG_GERUDO_FORTRESS_KEY_RING);
+                AddItemToPool(PendingJunkPool, RG_HIDEOUT_KEY_RING);
             } else {
-                AddItemToPool(PendingJunkPool, RG_GERUDO_FORTRESS_SMALL_KEY);
+                AddItemToPool(PendingJunkPool, RG_HIDEOUT_SMALL_KEY);
             }
         }
     } else {
         if (ctx->GetOption(RSK_GERUDO_FORTRESS).Is(RO_GF_CARPENTERS_FAST)) {
-            ctx->PlaceItemInLocation(RC_TH_1_TORCH_CARPENTER, RG_GERUDO_FORTRESS_SMALL_KEY, false, true);
+            ctx->PlaceItemInLocation(RC_TH_1_TORCH_CARPENTER, RG_HIDEOUT_SMALL_KEY, false, true);
             ctx->PlaceItemInLocation(RC_TH_DEAD_END_CARPENTER, RG_RECOVERY_HEART, false, true);
             ctx->PlaceItemInLocation(RC_TH_DOUBLE_CELL_CARPENTER, RG_RECOVERY_HEART, false, true);
             ctx->PlaceItemInLocation(RC_TH_STEEP_SLOPE_CARPENTER, RG_RECOVERY_HEART, false, true);
         } else {
-            ctx->PlaceItemInLocation(RC_TH_1_TORCH_CARPENTER, RG_GERUDO_FORTRESS_SMALL_KEY, false, true);
-            ctx->PlaceItemInLocation(RC_TH_DEAD_END_CARPENTER, RG_GERUDO_FORTRESS_SMALL_KEY, false, true);
-            ctx->PlaceItemInLocation(RC_TH_DOUBLE_CELL_CARPENTER, RG_GERUDO_FORTRESS_SMALL_KEY, false, true);
-            ctx->PlaceItemInLocation(RC_TH_STEEP_SLOPE_CARPENTER, RG_GERUDO_FORTRESS_SMALL_KEY, false, true);
+            ctx->PlaceItemInLocation(RC_TH_1_TORCH_CARPENTER, RG_HIDEOUT_SMALL_KEY, false, true);
+            ctx->PlaceItemInLocation(RC_TH_DEAD_END_CARPENTER, RG_HIDEOUT_SMALL_KEY, false, true);
+            ctx->PlaceItemInLocation(RC_TH_DOUBLE_CELL_CARPENTER, RG_HIDEOUT_SMALL_KEY, false, true);
+            ctx->PlaceItemInLocation(RC_TH_STEEP_SLOPE_CARPENTER, RG_HIDEOUT_SMALL_KEY, false, true);
         }
     }
 
@@ -897,9 +886,9 @@ void GenerateItemPool() {
             ctx->GetOption(RSK_KEYSANITY).Is(RO_DUNGEON_ITEM_LOC_ANY_DUNGEON) ||
             ctx->GetOption(RSK_KEYSANITY).Is(RO_DUNGEON_ITEM_LOC_OVERWORLD)) {
             if (ctx->GetDungeon(Rando::BOTTOM_OF_THE_WELL)->HasKeyRing()) {
-                AddItemToPool(PendingJunkPool, RG_BOTTOM_OF_THE_WELL_KEY_RING);
+                AddItemToPool(PendingJunkPool, RG_BOTW_KEY_RING);
             } else {
-                AddItemToPool(PendingJunkPool, RG_BOTTOM_OF_THE_WELL_SMALL_KEY);
+                AddItemToPool(PendingJunkPool, RG_BOTW_SMALL_KEY);
             }
             if (ctx->GetDungeon(Rando::FOREST_TEMPLE)->HasKeyRing()) {
                 AddItemToPool(PendingJunkPool, RG_FOREST_TEMPLE_KEY_RING);
@@ -927,9 +916,9 @@ void GenerateItemPool() {
                 AddItemToPool(PendingJunkPool, RG_SHADOW_TEMPLE_SMALL_KEY);
             }
             if (ctx->GetDungeon(Rando::GERUDO_TRAINING_GROUND)->HasKeyRing()) {
-                AddItemToPool(PendingJunkPool, RG_GERUDO_TRAINING_GROUND_KEY_RING);
+                AddItemToPool(PendingJunkPool, RG_GTG_KEY_RING);
             } else {
-                AddItemToPool(PendingJunkPool, RG_GERUDO_TRAINING_GROUND_SMALL_KEY);
+                AddItemToPool(PendingJunkPool, RG_GTG_SMALL_KEY);
             }
             if (ctx->GetDungeon(Rando::GANONS_CASTLE)->HasKeyRing()) {
                 AddItemToPool(PendingJunkPool, RG_GANONS_CASTLE_KEY_RING);
@@ -960,20 +949,20 @@ void GenerateItemPool() {
         AddItemToPool(ItemPool, RG_MARKET_BAZAAR_KEY);
         AddItemToPool(ItemPool, RG_MARKET_POTION_SHOP_KEY);
         AddItemToPool(ItemPool, RG_MASK_SHOP_KEY);
-        AddItemToPool(ItemPool, RG_MARKET_SHOOTING_GALLERY_KEY);
+        AddItemToPool(ItemPool, RG_MARKET_SHOOTING_KEY);
         AddItemToPool(ItemPool, RG_BOMBCHU_BOWLING_KEY);
-        AddItemToPool(ItemPool, RG_TREASURE_CHEST_GAME_BUILDING_KEY);
+        AddItemToPool(ItemPool, RG_TCG_BUILDING_KEY);
         AddItemToPool(ItemPool, RG_BOMBCHU_SHOP_KEY);
         AddItemToPool(ItemPool, RG_RICHARDS_HOUSE_KEY);
         AddItemToPool(ItemPool, RG_ALLEY_HOUSE_KEY);
         AddItemToPool(ItemPool, RG_KAK_BAZAAR_KEY);
         AddItemToPool(ItemPool, RG_KAK_POTION_SHOP_KEY);
         AddItemToPool(ItemPool, RG_BOSS_HOUSE_KEY);
-        AddItemToPool(ItemPool, RG_GRANNYS_POTION_SHOP_KEY);
+        AddItemToPool(ItemPool, RG_GRANNYS_SHOP_KEY);
         AddItemToPool(ItemPool, RG_SKULLTULA_HOUSE_KEY);
         AddItemToPool(ItemPool, RG_IMPAS_HOUSE_KEY);
         AddItemToPool(ItemPool, RG_WINDMILL_KEY);
-        AddItemToPool(ItemPool, RG_KAK_SHOOTING_GALLERY_KEY);
+        AddItemToPool(ItemPool, RG_KAK_SHOOTING_KEY);
         AddItemToPool(ItemPool, RG_DAMPES_HUT_KEY);
         AddItemToPool(ItemPool, RG_TALONS_HOUSE_KEY);
         AddItemToPool(ItemPool, RG_STABLES_KEY);

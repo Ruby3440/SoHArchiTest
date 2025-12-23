@@ -175,7 +175,7 @@ Kaleido::Kaleido() {
             mEntries.push_back(std::make_shared<KaleidoEntryIconFlag>(
                 gSmallKeyCounterIconTex, G_IM_FMT_IA, G_IM_SIZ_8b, 16, 16, Color_RGBA8{ 255, 255, 255, 255 },
                 FlagType::FLAG_RANDOMIZER_INF, i,
-                Rando::StaticData::RetrieveItem(static_cast<RandomizerGet>(rg)).GetName().english));
+                Rando::StaticData::RetrieveItem(static_cast<RandomizerGet>(rg)).GetName().GetEnglish()));
         }
     }
 }

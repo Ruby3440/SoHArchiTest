@@ -12,35 +12,54 @@
 
 namespace Rando {
 Item::Item()
-    : randomizerGet(RG_NONE), type(ITEMTYPE_ITEM), getItemId(GI_NONE), advancement(false), hintKey(RHT_NONE),
-      progressive(false), price(0) {
+    : randomizerGet(RG_NONE), type(ITEMTYPE_ITEM), getItemId(GI_NONE), advancement(false), hintKey(RHT_NONE), price(0) {
 }
-Item::Item(const RandomizerGet randomizerGet_, Text name_, const ItemType type_, const int16_t getItemId_,
-           const bool advancement_, LogicVal logicVal_, const RandomizerHintTextKey hintKey_, const uint16_t itemId_,
-           const uint16_t objectId_, const uint16_t gid_, const uint16_t textId_, const uint16_t field_,
-           const int16_t chestAnimation_, const GetItemCategory category_, const uint16_t modIndex_,
-           const bool progressive_, const uint16_t price_)
-    : randomizerGet(randomizerGet_), name(std::move(name_)), type(type_), getItemId(getItemId_),
-      advancement(advancement_), logicVal(logicVal_), hintKey(hintKey_), category(category_), progressive(progressive_),
+Item::Item(const RandomizerGet randomizerGet_, const ItemType type_, const int16_t getItemId_, LogicVal logicVal_,
+           const RandomizerHintTextKey hintKey_, const uint16_t itemId_, const uint16_t objectId_, const uint16_t gid_,
+           const uint16_t textId_, const uint16_t field_, const int16_t chestAnimation_,
+           const GetItemCategory category_, const uint16_t modIndex_, const uint16_t price_,
+           const CustomDrawFunc drawfunc_)
+    : randomizerGet(randomizerGet_), type(type_), getItemId(getItemId_), logicVal(logicVal_), hintKey(hintKey_),
+      category(category_),
+
       price(price_) {
     if (modIndex_ == MOD_RANDOMIZER || getItemId > 0x7D) {
         giEntry = std::make_shared<GetItemEntry>(GetItemEntry{
             itemId_, field_, static_cast<int16_t>((chestAnimation_ != CHEST_ANIM_SHORT ? 1 : -1) * (gid_ + 1)), textId_,
             objectId_, modIndex_, TABLE_RANDOMIZER, static_cast<int16_t>(randomizerGet_), gid_, true, ITEM_FROM_NPC,
-            category_, static_cast<uint16_t>(randomizerGet_), MOD_RANDOMIZER, NULL });
+            category_, static_cast<uint16_t>(randomizerGet_), MOD_RANDOMIZER, drawfunc_ });
     } else {
         giEntry = std::make_shared<GetItemEntry>(GetItemEntry{
             itemId_, field_, static_cast<int16_t>((chestAnimation_ != CHEST_ANIM_SHORT ? 1 : -1) * (gid_ + 1)), textId_,
             objectId_, modIndex_, TABLE_VANILLA, getItemId_, gid_, true, ITEM_FROM_NPC, category_, itemId_, modIndex_,
-            NULL });
+            drawfunc_ });
     }
 }
 
-Item::Item(const RandomizerGet randomizerGet_, Text name_, const ItemType type_, const int16_t getItemId_,
-           const bool advancement_, LogicVal logicVal_, const RandomizerHintTextKey hintKey_,
-           const GetItemCategory category_, const bool progressive_, const uint16_t price_)
-    : randomizerGet(randomizerGet_), name(std::move(name_)), type(type_), getItemId(getItemId_),
-      advancement(advancement_), logicVal(logicVal_), hintKey(hintKey_), category(category_), progressive(progressive_),
+Item::Item(const RandomizerGet randomizerGet_, const ItemType type_, const int16_t getItemId_, LogicVal logicVal_,
+           const RandomizerHintTextKey hintKey_, const uint16_t objectId_, const uint16_t gid_, const uint16_t textId_,
+           const uint16_t field_, const int16_t chestAnimation_, const GetItemCategory category_,
+           const uint16_t modIndex_, const uint16_t price_, const CustomDrawFunc drawfunc_)
+    : randomizerGet(randomizerGet_), type(type_), getItemId(getItemId_), logicVal(logicVal_), hintKey(hintKey_),
+      category(category_), price(price_) {
+    if (modIndex_ == MOD_RANDOMIZER || getItemId > 0x7D) {
+        giEntry = std::make_shared<GetItemEntry>(
+            GetItemEntry{ static_cast<uint16_t>(randomizerGet_), field_,
+                          static_cast<int16_t>((chestAnimation_ != CHEST_ANIM_SHORT ? 1 : -1) * (gid_ + 1)), textId_,
+                          objectId_, modIndex_, TABLE_RANDOMIZER, static_cast<int16_t>(randomizerGet_), gid_, true,
+                          ITEM_FROM_NPC, category_, static_cast<uint16_t>(randomizerGet_), MOD_RANDOMIZER, drawfunc_ });
+    } else {
+        giEntry = std::make_shared<GetItemEntry>(
+            GetItemEntry{ static_cast<uint16_t>(randomizerGet_), field_,
+                          static_cast<int16_t>((chestAnimation_ != CHEST_ANIM_SHORT ? 1 : -1) * (gid_ + 1)), textId_,
+                          objectId_, modIndex_, TABLE_VANILLA, getItemId_, gid_, true, ITEM_FROM_NPC, category_,
+                          static_cast<uint16_t>(randomizerGet_), modIndex_, drawfunc_ });
+    }
+}
+
+Item::Item(const RandomizerGet randomizerGet_, const ItemType type_, const int16_t getItemId_, LogicVal logicVal_,
+           const RandomizerHintTextKey hintKey_, const GetItemCategory category_, const uint16_t price_)
+    : randomizerGet(randomizerGet_), type(type_), getItemId(getItemId_), logicVal(logicVal_), hintKey(hintKey_),
       price(price_) {
 }
 
@@ -64,12 +83,12 @@ void Item::UndoEffect() const {
     logic->Set(logicVal, false);
 }
 
-const Text& Item::GetName() const {
-    return name;
+const CustomMessage& Item::GetName() const {
+    return StaticData::hintTextTable[hintKey].GetName();
 }
 
 bool Item::IsAdvancement() const {
-    return advancement;
+    return logicVal != LOGIC_NONE;
 }
 
 int Item::GetItemID() const {
@@ -93,7 +112,7 @@ uint16_t Item::GetPrice() const {
 }
 
 std::shared_ptr<GetItemEntry> Item::GetGIEntry() const { // NOLINT(*-no-recursion)
-    if (giEntry != nullptr && giEntry->itemId != RG_PROGRESSIVE_BOMBCHU_BAG) {
+    if (giEntry != nullptr && giEntry->itemId != RG_PROG_BOMBCHU_BAG) {
         return giEntry;
     }
     std::shared_ptr<Rando::Context> ctx = Rando::Context::GetInstance();
@@ -102,7 +121,7 @@ std::shared_ptr<GetItemEntry> Item::GetGIEntry() const { // NOLINT(*-no-recursio
     const bool tycoonWallet = OTRGlobals::Instance->gRandomizer->GetRandoSettingValue(RSK_INCLUDE_TYCOON_WALLET);
     const u8 infiniteUpgrades = OTRGlobals::Instance->gRandomizer->GetRandoSettingValue(RSK_INFINITE_UPGRADES);
     switch (randomizerGet) {
-        case RG_PROGRESSIVE_STICK_UPGRADE:
+        case RG_PROGRESSIVE_STICK_BAG:
             switch (logic->CurrentUpgrade(UPG_STICKS)) {
                 case 0:
                     if (ctx->GetOption(RSK_SHUFFLE_DEKU_STICK_BAG)) {
@@ -132,7 +151,7 @@ std::shared_ptr<GetItemEntry> Item::GetGIEntry() const { // NOLINT(*-no-recursio
                     break;
             }
             break;
-        case RG_PROGRESSIVE_NUT_UPGRADE:
+        case RG_PROGRESSIVE_NUT_BAG:
             switch (logic->CurrentUpgrade(UPG_NUTS)) {
                 case 0:
                     if (ctx->GetOption(RSK_SHUFFLE_DEKU_NUT_BAG)) {
@@ -332,7 +351,7 @@ std::shared_ptr<GetItemEntry> Item::GetGIEntry() const { // NOLINT(*-no-recursio
                     break;
             }
             break;
-        case RG_PROGRESSIVE_MAGIC_METER:
+        case RG_PROGRESSIVE_MAGIC:
             switch (logic->GetSaveContext()->magicLevel) {
                 case 0:
                     actual = RG_MAGIC_SINGLE;
@@ -355,7 +374,7 @@ std::shared_ptr<GetItemEntry> Item::GetGIEntry() const { // NOLINT(*-no-recursio
         case RG_PROGRESSIVE_GORONSWORD: // todo progressive?
             actual = RG_BIGGORON_SWORD;
             break;
-        case RG_PROGRESSIVE_BOMBCHU_BAG:
+        case RG_PROG_BOMBCHU_BAG:
             if (OTRGlobals::Instance->gRandoContext->GetOption(RSK_BOMBCHU_BAG).Is(RO_BOMBCHU_BAG_SINGLE)) {
                 if (logic->CurrentInventory(ITEM_BOMBCHU) != ITEM_NONE) {
                     if (infiniteUpgrades != RO_INF_UPGRADES_OFF) {
@@ -394,16 +413,8 @@ void Item::SetPrice(const uint16_t price_) {
     price = price_;
 }
 
-void Item::SetAsPlaythrough() {
-    playthrough = true;
-}
-
 void Item::SetCustomDrawFunc(const CustomDrawFunc drawFunc) const {
     giEntry->drawFunc = drawFunc;
-}
-
-bool Item::IsPlaythrough() const {
-    return playthrough;
 }
 
 bool Item::IsBottleItem() const {
@@ -434,7 +445,7 @@ bool Item::IsMajorItem() const {
     }
 
     if (randomizerGet == RG_HEART_CONTAINER || randomizerGet == RG_PIECE_OF_HEART ||
-        randomizerGet == RG_TREASURE_GAME_HEART) {
+        randomizerGet == RG_TCG_PIECE_OF_HEART) {
         return false;
     }
 
@@ -443,7 +454,7 @@ bool Item::IsMajorItem() const {
         return false;
     }
 
-    if (type == ITEMTYPE_FORTRESS_SMALLKEY && ctx->GetOption(RSK_GERUDO_KEYS).Is(RO_GERUDO_KEYS_VANILLA)) {
+    if (type == ITEMTYPE_HIDEOUT_KEY && ctx->GetOption(RSK_GERUDO_KEYS).Is(RO_GERUDO_KEYS_VANILLA)) {
         return false;
     }
 

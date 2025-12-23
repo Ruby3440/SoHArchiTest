@@ -17,7 +17,7 @@ enum ItemType {
     ITEMTYPE_BOSSKEY,
     ITEMTYPE_SMALLKEY,
     ITEMTYPE_TOKEN,
-    ITEMTYPE_FORTRESS_SMALLKEY,
+    ITEMTYPE_HIDEOUT_KEY,
     ITEMTYPE_EVENT,
     ITEMTYPE_DROP,
     ITEMTYPE_REFILL,
@@ -30,19 +30,22 @@ namespace Rando {
 class Item {
   public:
     Item();
-    Item(RandomizerGet randomizerGet_, Text name_, ItemType type_, int16_t getItemId_, bool advancement_,
-         LogicVal logicVal_, RandomizerHintTextKey hintKey_, uint16_t itemId_, uint16_t objectId_, uint16_t gid_,
-         uint16_t textId_, uint16_t field_, int16_t chestAnimation_, GetItemCategory category_, uint16_t modIndex_,
-         bool progressive_ = false, uint16_t price_ = 0);
-    Item(RandomizerGet randomizerGet_, Text name_, ItemType type_, int16_t getItemId_, bool advancement_,
-         LogicVal logicVal_, RandomizerHintTextKey hintKey_, GetItemCategory category_, bool progressive_ = false,
-         uint16_t price_ = 0);
+    Item(RandomizerGet randomizerGet_, ItemType type_, int16_t getItemId_, LogicVal logicVal_,
+         RandomizerHintTextKey hintKey_, uint16_t itemId_, uint16_t objectId_, uint16_t gid_, uint16_t textId_,
+         uint16_t field_, int16_t chestAnimation_, GetItemCategory category_, uint16_t modIndex_, uint16_t price_ = 0,
+         CustomDrawFunc drawfunc_ = NULL);
+    Item(RandomizerGet randomizerGet_, ItemType type_, int16_t getItemId_, LogicVal logicVal_,
+         RandomizerHintTextKey hintKey_, uint16_t objectId_, uint16_t gid_, uint16_t textId_, uint16_t field_,
+         int16_t chestAnimation_, GetItemCategory category_, uint16_t modIndex_, uint16_t price_ = 0,
+         CustomDrawFunc drawfunc_ = NULL);
+    Item(RandomizerGet randomizerGet_, ItemType type_, int16_t getItemId_, LogicVal logicVal_,
+         RandomizerHintTextKey hintKey_, GetItemCategory category_, uint16_t price_ = 0);
     ~Item();
 
     void ApplyEffect() const;
     void UndoEffect() const;
 
-    const Text& GetName() const;
+    const CustomMessage& GetName() const;
     bool IsAdvancement() const;
     int GetItemID() const;
     ItemType GetItemType() const;
@@ -52,9 +55,7 @@ class Item {
     std::shared_ptr<GetItemEntry> GetGIEntry() const;
     GetItemEntry GetGIEntry_Copy() const;
     void SetPrice(uint16_t price_);
-    void SetAsPlaythrough();
     void SetCustomDrawFunc(CustomDrawFunc) const;
-    bool IsPlaythrough() const;
     bool IsBottleItem() const;
     bool IsMajorItem() const;
     RandomizerHintTextKey GetHintKey() const;
@@ -72,9 +73,7 @@ class Item {
     LogicVal logicVal;
     RandomizerHintTextKey hintKey;
     GetItemCategory category;
-    bool progressive;
     uint16_t price;
-    bool playthrough = false;
     std::shared_ptr<GetItemEntry> giEntry;
 };
 } // namespace Rando

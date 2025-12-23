@@ -543,7 +543,7 @@ void InitTrickNames() {
         Text{ "Progressive Pearl", "Perle (prog.)", "Perle (prog.)" },                     // "Perla progresiva"
         Text{ "Progressive Scute", "Bulle (prog.)", "Schuppe (prog.)" }, // "Fragmento Zora progresivo"
     };
-    trickNameTable[RG_PROGRESSIVE_NUT_UPGRADE] = {
+    trickNameTable[RG_PROGRESSIVE_NUT_BAG] = {
         Text{ "Progressive Nut Pack", "Paquet de noix (prog.)",
               "Nußrucksack (prog.)" },                                                  // "Mayor capacidad de semillas"
         Text{ "Progressive Bait Bag", "Sac à Appâts (prog.)", "Futtertasche (prog.)" }, // "Bolsa de cebo progresiva"
@@ -553,7 +553,7 @@ void InitTrickNames() {
         Text{ "Progressive Husk Capacity", "Capacité de noisettes (prog.)",
               "Schalen-Kapazität (prog.)€" }, // "Mayor capacidad de castañas"
     };
-    trickNameTable[RG_PROGRESSIVE_STICK_UPGRADE] = {
+    trickNameTable[RG_PROGRESSIVE_STICK_BAG] = {
         Text{ "Progressive Stick Bag", "Sac de bâtons (prog.)",
               "Stabbeutel (prog.)" }, // "Mayor capacidad de ramas deku"
         Text{ "Progressive Stick Pack", "Paquet de bâtons Mojo (prog.)",
@@ -563,14 +563,14 @@ void InitTrickNames() {
         Text{ "Progressive Rod Capacity", "Capacité de tiges (prog.)",
               "Stock-Kapazität (prog.)" }, // "Mayor capacidad de cetros deku"
     };
-    trickNameTable[RG_PROGRESSIVE_BOMBCHU_BAG] = {
+    trickNameTable[RG_PROG_BOMBCHU_BAG] = {
         Text{ "Progressive Bomblings", "Bombinsectes (prog.)", "Bombenmäuse (prog.)€" }, // "Bombinsectos progresivos"
         Text{ "Progressive Sentrobe Bombs", "Bombe de Sphérodrone (prog.)",
               "Rokopterbomben (prog.)€" },                                          // "Bomba de helicobot progresivo"
         Text{ "Progressive Bomb-ombs", "Bombe Soldat (prog.)", "Bob-omb (prog.)" }, // "Soldado bomba progresivo"
         Text{ "Progressive Missiles", "Missiles (prog.)", "Missiles (prog.)€" },    // "Misiles progresivos"
     };
-    trickNameTable[RG_PROGRESSIVE_MAGIC_METER] = {
+    trickNameTable[RG_PROGRESSIVE_MAGIC] = {
         Text{ "Progressive Stamina Meter", "Jauge d'endurance (prog.)",
               "Ausdauer (prog.)" }, // "Medidor de vigor progresivo"
         Text{ "Progressive Energy Gauge", "Jauge d'énergie (prog.)",

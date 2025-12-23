@@ -29,7 +29,7 @@ void StaticData::HintTable_Init() {
     /*--------------------------
     |       GENERAL TEXT        |
     ---------------------------*/
-    hintTextTable[RHT_NONE] = HintText(CustomMessage("No Hint", "Kein Hinweis", "Pas d'Indice" ));
+    hintTextTable[RHT_NONE] = HintText(CustomMessage("No Hint", "Kein Hinweis", "Pas d'Indice" ), {}, {}, CustomMessage("No Item", "Rien", "Kein Artikel"));
     hintTextTable[RHT_WAY_OF_THE_HERO] =
         HintText(CustomMessage( "They say that #[[1]]# is on #the way of the hero#.", 
                      /*german*/ "Man erzählt sich, daß #[[1]]# #der Weg des Helden# verlaufe.",
@@ -1004,7 +1004,7 @@ void StaticData::HintTable_Init() {
 
     hintTextTable[RHT_CASTLE_GROUNDS] = HintText(CustomMessage("the Castle Grounds",
                                                     /*german*/ "auf dem Schloßgelände",
-                                                    /*french*/ "le Château d'Hyrule"));
+                                                    /*french*/ "le Château d'Hyrule")); //TRANSLATE_TODO name differently to RHT_HYRULE_CASTLE
                                                  // /*spanish*/
 
     hintTextTable[RHT_HYRULE_CASTLE] = HintText(CustomMessage("Hyrule Castle",
@@ -2476,6 +2476,10 @@ void StaticData::HintTable_Init() {
     hintTextTable[RHT_DUNGEON_MASTERFUL] = HintText(CustomMessage("&It's %rmasterful%w!",
                                                        /*german*/ "&Man kann darauf die Worte&%rMaster Quest%w entziffern...",
                                                        /*french*/ "&Étrange... les mots %r\"Master_Quest\"%w sont gravés dessus."));
+
+    hintTextTable[RHT_YOU_FOUND] = HintText(CustomMessage("You found ",
+                                               /*german*/ "Du erhältst: ",
+                                               /*french*/ "Vous obtenez: "));
 
     // clang-format on
 }

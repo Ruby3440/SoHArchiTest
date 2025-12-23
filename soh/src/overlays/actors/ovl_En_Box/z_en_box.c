@@ -590,8 +590,7 @@ void EnBox_UpdateSizeAndTexture(EnBox* this, PlayState* play) {
         getItemCategory = this->getItemEntry.getItemCategory;
         // If they have bombchus, don't consider the bombchu item major
         if (INV_CONTENT(ITEM_BOMBCHU) == ITEM_BOMBCHU &&
-            ((this->getItemEntry.modIndex == MOD_RANDOMIZER &&
-              this->getItemEntry.getItemId == RG_PROGRESSIVE_BOMBCHU_BAG) ||
+            ((this->getItemEntry.modIndex == MOD_RANDOMIZER && this->getItemEntry.getItemId == RG_PROG_BOMBCHU_BAG) ||
              (this->getItemEntry.modIndex == MOD_NONE &&
               (this->getItemEntry.getItemId == GI_BOMBCHUS_5 || this->getItemEntry.getItemId == GI_BOMBCHUS_10 ||
                this->getItemEntry.getItemId == GI_BOMBCHUS_20)))) {
@@ -613,7 +612,7 @@ void EnBox_UpdateSizeAndTexture(EnBox* this, PlayState* play) {
         switch (getItemCategory) {
             case ITEM_CATEGORY_JUNK:
             case ITEM_CATEGORY_SMALL_KEY:
-            case ITEM_CATEGORY_SKULLTULA_TOKEN:
+            case ITEM_CATEGORY_SKULL_TOKEN:
                 Actor_SetScale(&this->dyna.actor, 0.005f);
                 Actor_SetFocus(&this->dyna.actor, 20.0f);
                 break;
@@ -645,7 +644,7 @@ void EnBox_UpdateSizeAndTexture(EnBox* this, PlayState* play) {
                 this->boxBodyDL = gGoldTreasureChestChestFrontDL;
                 this->boxLidDL = gGoldTreasureChestChestSideAndLidDL;
                 break;
-            case ITEM_CATEGORY_SKULLTULA_TOKEN:
+            case ITEM_CATEGORY_SKULL_TOKEN:
                 this->boxBodyDL = gSkullTreasureChestChestFrontDL;
                 this->boxLidDL = gSkullTreasureChestChestSideAndLidDL;
                 break;

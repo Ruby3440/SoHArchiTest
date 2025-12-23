@@ -337,7 +337,7 @@ void RandomizerOnPlayerUpdateForRCQueueHandler() {
                   !(getItemEntry.getItemId >= RG_DEKU_TREE_MAP && getItemEntry.getItemId <= RG_ICE_CAVERN_MAP &&
                     getItemEntry.modIndex == MOD_RANDOMIZER) &&
                   (getItemEntry.getItemCategory == ITEM_CATEGORY_JUNK ||
-                   getItemEntry.getItemCategory == ITEM_CATEGORY_SKULLTULA_TOKEN ||
+                   getItemEntry.getItemCategory == ITEM_CATEGORY_SKULL_TOKEN ||
                    getItemEntry.getItemCategory == ITEM_CATEGORY_LESSER ||
                    // Treat small keys as junk if Skeleton Key is obtained.
                    (getItemEntry.getItemCategory == ITEM_CATEGORY_SMALL_KEY &&
@@ -1051,34 +1051,12 @@ void RandomizerOnVanillaBehaviorHandler(GIVanillaBehavior id, bool* should, va_l
                         .suffix = SohUtils::GetItemName(item00->itemEntry.itemId),
                     });
                 } else if (item00->itemEntry.modIndex == MOD_RANDOMIZER) {
-                    std::string message;
-                    std::string itemName;
-
-                    switch (gSaveContext.language) {
-                        case LANGUAGE_FRA:
-                            message = "Vous obtenez: ";
-                            itemName = Rando::StaticData::RetrieveItem((RandomizerGet)item00->itemEntry.getItemId)
-                                           .GetName()
-                                           .french;
-                            break;
-                        case LANGUAGE_GER:
-                            message = "Du erhältst: ";
-                            itemName = Rando::StaticData::RetrieveItem((RandomizerGet)item00->itemEntry.getItemId)
-                                           .GetName()
-                                           .german;
-                            break;
-                        case LANGUAGE_ENG:
-                        default:
-                            message = "You found ";
-                            itemName = Rando::StaticData::RetrieveItem((RandomizerGet)item00->itemEntry.getItemId)
-                                           .GetName()
-                                           .english;
-                            break;
-                    }
-
                     Notification::Emit({
-                        .message = message,
-                        .suffix = itemName,
+                        .message =
+                            Rando::StaticData::hintTextTable[RHT_YOU_FOUND].GetClear().GetForCurrentLanguage(MF_RAW),
+                        .suffix = Rando::StaticData::RetrieveItem((RandomizerGet)item00->itemEntry.getItemId)
+                                      .GetName()
+                                      .GetForCurrentLanguage(MF_RAW),
                     });
                 }
 

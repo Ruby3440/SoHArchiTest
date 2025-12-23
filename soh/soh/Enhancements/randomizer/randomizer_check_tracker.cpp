@@ -346,7 +346,7 @@ std::map<RandomizerGet, RandomizerCheckArea> MapRGtoRandomizerCheckArea = {
     { RG_WATER_TEMPLE_MAP, RCAREA_WATER_TEMPLE },
     { RG_SPIRIT_TEMPLE_MAP, RCAREA_SPIRIT_TEMPLE },
     { RG_SHADOW_TEMPLE_MAP, RCAREA_SHADOW_TEMPLE },
-    { RG_BOTTOM_OF_THE_WELL_MAP, RCAREA_BOTTOM_OF_THE_WELL },
+    { RG_BOTW_MAP, RCAREA_BOTTOM_OF_THE_WELL },
     { RG_ICE_CAVERN_MAP, RCAREA_ICE_CAVERN }
 };
 
@@ -1280,14 +1280,14 @@ bool ShouldShowCheck(RandomizerCheck check) {
     if (itemLoc->HasObtained() || itemLoc->GetCheckStatus() == RCSHOW_SCUMMED ||
         (!mystery && (itemLoc->GetCheckStatus() == RCSHOW_IDENTIFIED || itemLoc->GetCheckStatus() == RCSHOW_SEEN) &&
          itemLoc->GetPlacedRandomizerGet() != RG_ICE_TRAP)) {
-        search += " " + itemLoc->GetPlacedItemName().GetForLanguage(gSaveContext.language);
+        search += " " + itemLoc->GetPlacedItemName().GetForCurrentLanguage(MF_RAW);
     } else if (itemLoc->GetCheckStatus() == RCSHOW_IDENTIFIED && !mystery) {
         search +=
             OTRGlobals::Instance->gRandoContext->overrides[check].GetTrickName().GetForLanguage(gSaveContext.language);
     } else if (itemLoc->GetCheckStatus() == RCSHOW_SEEN && !mystery) {
         search += Rando::StaticData::RetrieveItem(OTRGlobals::Instance->gRandoContext->overrides[check].LooksLike())
                       .GetName()
-                      .GetForLanguage(gSaveContext.language);
+                      .GetForCurrentLanguage(MF_RAW);
     }
     return (IsVisibleInCheckTracker(check) &&
             (checkSearch.Filters.Size == 0 || checkSearch.PassFilter(search.c_str())));
@@ -1902,15 +1902,12 @@ void DrawLocation(RandomizerCheck rc) {
             case RCSHOW_COLLECTED:
             case RCSHOW_SCUMMED:
                 if (IS_RANDO) {
-                    txt = itemLoc->GetPlacedItem().GetName().GetForLanguage(gSaveContext.language);
+                    txt = itemLoc->GetPlacedItem().GetName().GetForCurrentLanguage(MF_RAW);
                 } else {
                     if (IsHeartPiece((GetItemID)Rando::StaticData::RetrieveItem(loc->GetVanillaItem()).GetItemID())) {
-                        if (gSaveContext.language == LANGUAGE_ENG || gSaveContext.language == LANGUAGE_GER ||
-                            gSaveContext.language == LANGUAGE_JPN) {
-                            txt = Rando::StaticData::RetrieveItem(loc->GetVanillaItem()).GetName().english;
-                        } else if (gSaveContext.language == LANGUAGE_FRA) {
-                            txt = Rando::StaticData::RetrieveItem(loc->GetVanillaItem()).GetName().french;
-                        }
+                        txt = Rando::StaticData::RetrieveItem(loc->GetVanillaItem())
+                                  .GetName()
+                                  .GetForCurrentLanguage(MF_RAW);
                     }
                 }
                 break;
@@ -1925,10 +1922,10 @@ void DrawLocation(RandomizerCheck rc) {
                             txt = Rando::StaticData::RetrieveItem(
                                       OTRGlobals::Instance->gRandoContext->overrides[rc].LooksLike())
                                       .GetName()
-                                      .GetForLanguage(gSaveContext.language);
+                                      .GetForCurrentLanguage(MF_RAW);
                         }
                     } else if (!mystery) {
-                        txt = itemLoc->GetPlacedItem().GetName().GetForLanguage(gSaveContext.language);
+                        txt = itemLoc->GetPlacedItem().GetName().GetForCurrentLanguage(MF_RAW);
                     }
                     if (IsVisibleInCheckTracker(rc) && status == RCSHOW_IDENTIFIED && !mystery) {
                         auto price = OTRGlobals::Instance->gRandoContext->GetItemLocation(rc)->GetPrice();
@@ -1938,12 +1935,9 @@ void DrawLocation(RandomizerCheck rc) {
                     }
                 } else {
                     if (IsHeartPiece((GetItemID)Rando::StaticData::RetrieveItem(loc->GetVanillaItem()).GetItemID())) {
-                        if (gSaveContext.language == LANGUAGE_ENG || gSaveContext.language == LANGUAGE_GER ||
-                            gSaveContext.language == LANGUAGE_JPN) {
-                            txt = Rando::StaticData::RetrieveItem(loc->GetVanillaItem()).GetName().english;
-                        } else if (gSaveContext.language == LANGUAGE_FRA) {
-                            txt = Rando::StaticData::RetrieveItem(loc->GetVanillaItem()).GetName().french;
-                        }
+                        txt = Rando::StaticData::RetrieveItem(loc->GetVanillaItem())
+                                  .GetName()
+                                  .GetForCurrentLanguage(MF_RAW);
                     }
                 }
                 break;

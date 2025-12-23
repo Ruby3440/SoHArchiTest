@@ -69,6 +69,7 @@ RandomizerArea Context::GetAreaFromString(std::string str) {
 
 void Context::InitStaticData() {
     StaticData::HintTable_Init();
+    StaticData::InitItemTable();
     StaticData::trialNameToEnum = StaticData::PopulateTranslationMap(StaticData::trialData);
     StaticData::hintNameToEnum = StaticData::PopulateTranslationMap(StaticData::hintNames);
     StaticData::hintTypeNameToEnum = StaticData::PopulateTranslationMap(StaticData::hintTypeNames);
@@ -127,7 +128,7 @@ ItemOverride& Context::GetItemOverride(size_t locKey) {
 void Context::PlaceItemInLocation(const RandomizerCheck locKey, const RandomizerGet item,
                                   const bool applyEffectImmediately, const bool setHidden) {
     const auto loc = GetItemLocation(locKey);
-    SPDLOG_DEBUG(StaticData::RetrieveItem(item).GetName().GetEnglish() + " placed at " +
+    SPDLOG_DEBUG(StaticData::RetrieveItem(item).GetName().GetForCurrentLanguage(MF_RAW) + " placed at " +
                  StaticData::GetLocation(locKey)->GetName() + "\n");
 
     if (applyEffectImmediately || mOptions[RSK_LOGIC_RULES].Is(RO_LOGIC_GLITCHLESS)) {
@@ -336,7 +337,7 @@ void Context::CreateItemOverrides() {
         }
         SPDLOG_DEBUG(loc->GetName());
         SPDLOG_DEBUG(": ");
-        SPDLOG_DEBUG(itemLoc->GetPlacedItemName().GetEnglish());
+        SPDLOG_DEBUG(itemLoc->GetPlacedItemName().GetForCurrentLanguage(MF_RAW));
         SPDLOG_DEBUG("\n");
     }
     SPDLOG_DEBUG("Overrides Created: ");
