@@ -44,6 +44,8 @@ class Hint {
     void SetDistribution(std::string distribution);
     const std::string& GetDistribution() const;
     bool IsEnabled() const;
+    bool IsDiscovered() const;
+    void SetDiscovered(bool discovered = true);
     std::vector<RandomizerHintTextKey> GetHintTextKeys() const;
     std::vector<RandomizerGet> GetHintedItems() const;
     std::vector<uint8_t> GetItemNamesChosen() const;
@@ -51,6 +53,7 @@ class Hint {
     std::vector<uint8_t> GetAreaTextsChosen() const;
     std::vector<TrialKey> GetHintedTrials() const;
     int GetNum();
+    RandomizerHint GetKey();
     void ResetVariables();
 
   private:
