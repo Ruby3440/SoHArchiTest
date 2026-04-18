@@ -573,26 +573,8 @@ extern "C" s32 OTRfunc_8009728C(PlayState* play, RoomContext* roomCtx, s32 roomN
                         play->transitionTrigger = TRANS_TRIGGER_START;
                         play->transitionType = TRANS_TYPE_INSTANT;
                         static HOOK_ID hookId;
-                        static bool hasRuto;
-                        // TODO hasRuto = player->heldActor != NULL && player->heldActor->id == ACTOR_EN_RU1;
                         hookId = REGISTER_VB_SHOULD(VB_INFLICT_VOID_DAMAGE, {
                             *should = false;
-                            if (hasRuto) {
-                                Player* player = GET_PLAYER(gPlayState);
-                                EnRu1* ruto = (EnRu1*)Actor_SpawnAsChild(
-                                    &gPlayState->actorCtx, &player->actor, gPlayState, ACTOR_EN_RU1,
-                                    player->actor.world.pos.x, player->actor.world.pos.y, player->actor.world.pos.z, 0,
-                                    0, 0, 0x203);
-                                ruto->carryIdleTimer = 0;
-                                Animation_Change(&ruto->skelAnime, (AnimationHeader*)&gRutoChildSittingAnim, 1.0f, 0,
-                                                 Animation_GetLastFrame((void*)&gRutoChildSittingAnim), ANIMMODE_LOOP,
-                                                 -8.0f);
-                                ruto->action = 0;
-                                ruto->roomNum3 = gPlayState->roomCtx.curRoom.num;
-                                ruto->drawConfig = 1;
-                                player->stateFlags1 |= PLAYER_STATE1_CARRYING_ACTOR;
-                                player->heldActor = &ruto->actor;
-                            }
                             GameInteractor::Instance->UnregisterGameHookForID<GameInteractor::OnVanillaBehavior>(
                                 hookId);
                         });
