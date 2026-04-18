@@ -2948,7 +2948,34 @@ typedef enum {
     // ```
     // #### `args`
     // - `*int32_t (camId)`
-    VB_SHOULD_LOAD_BG_IMAGE
+    VB_SHOULD_LOAD_BG_IMAGE,
+
+    // #### `result`
+    // ```c
+    // true
+    // ```
+    // #### `args`
+    // - `*DoorShutter`
+    // - `*Vec3f (relPlayerPos)`
+    VB_DOOR_SHUTTER_HANDLE_ROOM_TRANSITION,
+
+    // #### `result`
+    // ```c
+    // true
+    // ```
+    // #### `args`
+    // - `*DoorShutter`
+    VB_DOOR_SHUTTER_WALK_THROUGH_CS,
+
+    // #### `result`
+    // ```c
+    // true
+    // ```
+    // #### `args`
+    // - `*Player`
+    // - `*Actor (doorActor: DoorShutter, EnDoor)`
+    // - `s32 (doorDirection)`
+    VB_PLAYER_DOOR_SETUP
 } GIVanillaBehavior;
 
 #endif
