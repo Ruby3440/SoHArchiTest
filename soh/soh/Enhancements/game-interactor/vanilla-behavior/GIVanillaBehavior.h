@@ -2924,7 +2924,17 @@ typedef enum {
     // ```
     // #### `args`
     // - `*DoorShutter`
-    VB_DOOR_SHUTTER_WALK_THROUGH_CS
+    VB_DOOR_SHUTTER_WALK_THROUGH_CS,
+
+    // #### `result`
+    // ```c
+    // true
+    // ```
+    // #### `args`
+    // - `*Player`
+    // - `*Actor (doorActor: DoorShutter, EnDoor)`
+    // - `s32 (doorDirection)`
+    VB_PLAYER_DOOR_SETUP
 } GIVanillaBehavior;
 
 #endif

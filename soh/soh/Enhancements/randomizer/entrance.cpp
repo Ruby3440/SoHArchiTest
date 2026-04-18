@@ -3954,13 +3954,13 @@ void EntranceShuffler::CreateEntranceOverrides() {
 
 const Door* EntranceShuffler::MapDoor(s16 scene, s8 srcRoom, s8 dstRoom, s16 linkX, s16 linkY, s16 linkZ) {
     size_t doorIndex = -1;
+    size_t minDist = 18432;
     for (size_t i = 0; i < DoorsList.size(); i++) {
         auto door = &DoorsList[i];
-        if (door->scene == scene && door->srcRoom == srcRoom && door->dstRoom == dstRoom && door->linkY == linkY &&
-            (door->linkX - linkX < 80 || door->linkX - linkX > -80) &&
-            (door->linkZ - linkZ < 80 || door->linkZ - linkZ > -80)) {
+        size_t linkDist = SQ(door->linkX - linkX) + SQ(door->linkZ - linkZ) + SQ(door->linkY - linkY);
+        if (door->scene == scene && door->srcRoom == srcRoom && door->dstRoom == dstRoom && linkDist < minDist) {
             doorIndex = i;
-            break;
+            minDist = linkDist;
         }
     }
 
