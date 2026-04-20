@@ -122,7 +122,7 @@ void RegionTable_Init_ThievesHideout() {
         //Exits
         ENTRANCE(RR_TH_KITCHEN_MAIN,              true),
         //hookshot to cross using rafters implied by logic->CanPassEnemy(RE_GERUDO_GUARD)
-        ENTRANCE(RR_TH_KITCHEN_OPPOSITE_CORRIDOR, logic->CanPassEnemy(RE_GERUDO_GUARD) || logic->CanUse(RG_HOVER_BOOTS)),
+        ENTRANCE(RR_TH_KITCHEN_OPPOSITE_CORRIDOR, logic->CanHover(true, false) || logic->CanPassEnemy(RE_GERUDO_GUARD) || logic->CanUse(RG_HOVER_BOOTS)),
         ENTRANCE(RR_GF_TOP_OF_LOWER_VINES,        true),
     });
 
@@ -134,7 +134,7 @@ void RegionTable_Init_ThievesHideout() {
         //Exits
         ENTRANCE(RR_TH_KITCHEN_MAIN,        true),
         //hookshot to cross using rafters implied by logic->CanPassEnemy(RE_GERUDO_GUARD)
-        ENTRANCE(RR_TH_KITCHEN_BY_CORRIDOR, logic->CanPassEnemy(RE_GERUDO_GUARD) || logic->CanUse(RG_HOVER_BOOTS)),
+        ENTRANCE(RR_TH_KITCHEN_BY_CORRIDOR, logic->CanHover(true, false) || logic->CanPassEnemy(RE_GERUDO_GUARD) || logic->CanUse(RG_HOVER_BOOTS)),
         ENTRANCE(RR_GF_NEAR_GS,             true),
     });
 
@@ -146,14 +146,14 @@ void RegionTable_Init_ThievesHideout() {
                                                   (logic->CanPassEnemy(RE_GERUDO_GUARD) && logic->CanUse(RG_BOOMERANG))),
         LOCATION(RC_TH_BREAK_HALLWAY_OUTER_CRATE, logic->CanBreakCrates()),
         LOCATION(RC_TH_BREAK_HALLWAY_INNER_CRATE, logic->CanBreakCrates()),
-        LOCATION(RC_TH_BREAK_ROOM_RIGHT_CRATE,    (logic->CanPassEnemy(RE_BREAK_ROOM_GUARD) && logic->CanBreakCrates()) || 
+        LOCATION(RC_TH_BREAK_ROOM_RIGHT_CRATE,    (logic->CanPassEnemy(RE_BREAK_ROOM_GUARD) && logic->CanBreakCrates()) ||
                                                    (logic->CanPassEnemy(RE_GERUDO_GUARD) && logic->HasExplosives() && logic->CanUse(RG_BOOMERANG))),
-        LOCATION(RC_TH_BREAK_ROOM_LEFT_CRATE,     (logic->CanPassEnemy(RE_BREAK_ROOM_GUARD) && logic->CanBreakCrates()) || 
+        LOCATION(RC_TH_BREAK_ROOM_LEFT_CRATE,     (logic->CanPassEnemy(RE_BREAK_ROOM_GUARD) && logic->CanBreakCrates()) ||
                                                    (logic->CanPassEnemy(RE_GERUDO_GUARD) && logic->HasExplosives() && logic->CanUse(RG_BOOMERANG))),
     }, {
         //Exits
         ENTRANCE(RR_GF_BELOW_CHEST,               logic->CanPassEnemy(RE_GERUDO_GUARD)),
-        ENTRANCE(RR_TH_BREAK_ROOM_LOWER_CORRIDOR, logic->CanPassEnemy(RE_GERUDO_GUARD)),
+        ENTRANCE(RR_TH_BREAK_ROOM_LOWER_CORRIDOR, logic->CanHover(true, false) || logic->CanPassEnemy(RE_GERUDO_GUARD)),
     });
 
     areaTable[RR_TH_BREAK_ROOM_LOWER_CORRIDOR] = Region("Thieves Hideout Break Room", SCENE_THIEVES_HIDEOUT, {}, {
@@ -170,7 +170,7 @@ void RegionTable_Init_ThievesHideout() {
         LOCATION(RC_TH_WONDER_BREAK_ROOM_TOP_SKULL, logic->CanUse(RG_FAIRY_BOW)),
     }, {
         //Exits
-        ENTRANCE(RR_TH_BREAK_ROOM_LOWER_CORRIDOR, logic->CanUse(RG_HOOKSHOT)),
+        ENTRANCE(RR_TH_BREAK_ROOM_LOWER_CORRIDOR, logic->CanHover(true, false) || logic->CanUse(RG_HOOKSHOT)),
         ENTRANCE(RR_GF_ABOVE_JAIL, true),
     });
 }
